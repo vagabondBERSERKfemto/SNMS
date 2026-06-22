@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tasks</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h2>SNMS</h2>
+        <span>Smart Notes Management System</span>
+    </div>
+
+    <div class="sidebar-profile">
+        {% if user[4] %}
+            <img src="{{ user[4] }}" class="sidebar-avatar">
+        {% else %}
+            <div class="sidebar-avatar-placeholder">{{ username[0] }}</div>
+        {% endif %}
+        <p>{{ username }}</p>
+    </div>
+
+    <a href="/dashboard">Dashboard</a>
+    <a href="/notes">Notes</a>
+    <a href="/tasks">Tasks</a>
+    <a href="/settings">Settings</a>
+    <a href="/logout" class="logout">Logout</a>
+
+</div>
+
+<div class="main-content">
+
+    <h1>Tasks</h1>
+
+    <p class="subtitle">
+        Your tasks and AI planning.
+    </p>
+
+    <form action="/generate_plan" method="POST">
+        <button type="submit">Generate AI Weekly Plan</button>
+    </form>
+
+    <br>
+
+    {% if plan %}
+    <div class="dashboard-card">
+        <h2>AI Weekly Plan</h2>
+        <pre>{{ plan }}</pre>
+    </div>
+    <br>
+    {% endif %}
+
+    {% if breakdown %}
+    <div class="dashboard-card">
+        <h2>AI Breakdown</h2>
+        <pre>{{ breakdown }}</pre>
+    </div>
+    <br>
+    {% endif %}
+
+    <form action="/add_task" method="POST" class="note-form">
+        <h2>Create Task</h2>
+
+        <input type="text" name="title" placeholder="Task title" required>
+        <textarea name="description" placeholder="Task description"></textarea>
+        <input type="date" name="deadline">
+
+        <select name="priority">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+
+        <button type="submit">Create Task</button>
+    </form>
+
+    <br><br>
+
+    <div class="cards">
+        {% for task in tasks %}
+        <div class="dashboard-card">
+            <span class="badge">{{ task.priority }}</span>
+            <span class="badge">{{ task.status }}</span>
+
+            <br><br>
+
+            <h2>{{ task.title }}</h2>
+            <p>{{ task.description }}</p>
+
+            <br>
+
+            <p>Deadline: {{ task.deadline or "No deadline" }}</p>
+
+            <p>Created by: {{ task.creator }}</p>
+
+            <br>
+
+            <div class="top-actions">
+                <a href="/start_task/{{ task.id }}">Start</a>
+                <a href="/complete_task/{{ task.id }}">Complete</a>
+                <a href="/edit_task/{{ task.id }}">Edit</a>
+                <a href="/task_breakdown/{{ task.id }}">AI Breakdown</a>
+                <a href="/delete_task/{{ task.id }}" class="delete-link">Delete</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

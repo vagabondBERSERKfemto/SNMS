@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Settings</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h2>SNMS</h2>
+        <span>Smart Notes Management System</span>
+    </div>
+    <div class="sidebar-profile">
+
+    {% if user[4] %}
+        <img src="{{ user[4] }}" class="sidebar-avatar">
+    {% else %}
+        <div class="sidebar-avatar-placeholder">
+            {{ username[0] }}
+        </div>
+    {% endif %}
+
+    <p>{{ username }}</p>
+
+</div>
+
+    <a href="/dashboard"> Dashboard</a>
+    <a href="/notes"> Notes</a>
+    <a href="/tasks"> Tasks</a>
+    <a href="/settings"> Settings</a>
+
+    <a href="/logout" class="logout">Logout</a>
+
+</div>
+
+<div class="main-content">
+
+    <h1>Settings</h1>
+
+    <p class="subtitle">
+        Manage your profile and account settings.
+    </p>
+
+    <div class="cards">
+
+        <div class="dashboard-card">
+
+            <h2>👤 Profile</h2>
+
+            {% if user[4] %}
+                <img src="{{ user[4] }}" class="avatar">
+            {% else %}
+                <div class="avatar-placeholder">
+                    {{ username[0] }}
+                </div>
+            {% endif %}
+
+            <br><br>
+
+            <form action="/update_profile" method="POST" enctype="multipart/form-data">
+
+                <input
+                    type="text"
+                    name="name"
+                    value="{{ username }}"
+                    required
+                >
+
+                <input
+                    type="file"
+                    name="avatar"
+                    accept="image/*"
+                >
+
+                <button type="submit">
+                    Save Profile
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h2>🔐 Change Password</h2>
+
+            <form action="/change_password" method="POST">
+
+                <input
+                    type="password"
+                    name="old_password"
+                    placeholder="Current Password"
+                    required
+                >
+
+                <input
+                    type="password"
+                    name="new_password"
+                    placeholder="New Password"
+                    required
+                >
+
+                <button type="submit">
+                    Change Password
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

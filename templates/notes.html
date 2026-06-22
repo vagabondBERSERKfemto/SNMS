@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h2>SNMS</h2>
+        <span>Smart Notes Management System</span>
+    </div>
+
+    <div class="sidebar-profile">
+
+        {% if user[4] %}
+            <img src="{{ user[4] }}" class="sidebar-avatar">
+        {% else %}
+            <div class="sidebar-avatar-placeholder">
+                {{ username[0] }}
+            </div>
+        {% endif %}
+
+        <p>{{ username }}</p>
+
+    </div>
+
+    <a href="/dashboard"> Dashboard</a>
+    <a href="/notes"> Notes</a>
+    <a href="/tasks"> Tasks</a>
+    <a href="/settings"> Settings</a>
+
+    <a href="/logout" class="logout">
+        Logout
+    </a>
+
+</div>
+
+<div class="main-content">
+
+    <h1>Notes</h1>
+
+    <p class="subtitle">
+        Create notes, summarize them with AI and convert them into tasks.
+    </p>
+
+    {% if ai_summary %}
+
+    <div class="dashboard-card ai-box">
+
+        <h2> AI Summary</h2>
+
+        <pre>{{ ai_summary }}</pre>
+
+    </div>
+
+    <br><br>
+
+    {% endif %}
+
+    <form action="/add_note" method="POST" class="note-form">
+
+        <h2>Create New Note</h2>
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Note title"
+            required
+        >
+
+        <textarea
+            name="content"
+            placeholder="Write your note..."
+            required
+        ></textarea>
+
+        <button type="submit">
+            Create Note
+        </button>
+
+    </form>
+
+    <br><br>
+
+    <div class="cards">
+
+        {% for note in notes %}
+
+        <div class="dashboard-card">
+
+            <span class="badge">
+                Note
+            </span>
+
+            <br><br>
+
+            <h2>{{ note.title }}</h2>
+
+            <p>{{ note.content }}</p>
+
+            <br>
+
+            <p>Created by: {{ note.author }}</p>
+
+            <br>
+
+            <div class="top-actions">
+
+                <a href="/edit_note/{{ note.id }}">
+                    Edit
+                </a>
+
+                <a href="/ai_summary_note/{{ note.id }}">
+                    AI Summary
+                </a>
+
+                <a href="/create_tasks_from_note/{{ note.id }}">
+                    Create Tasks
+                </a>
+
+                <a
+                    href="/delete_note/{{ note.id }}"
+                    class="delete-link"
+                >
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

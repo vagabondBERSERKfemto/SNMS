@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Notes Management System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h2>SNMS</h2>
+        <span>Smart Notes Management System</span>
+    </div>
+
+    <div class="sidebar-profile">
+        {% if user[4] %}
+            <img src="{{ user[4] }}" class="sidebar-avatar">
+        {% else %}
+            <div class="sidebar-avatar-placeholder">
+                {{ username[0] }}
+            </div>
+        {% endif %}
+
+        <p>{{ username }}</p>
+    </div>
+
+    <a href="/dashboard"> Dashboard</a>
+    <a href="/notes"> Notes</a>
+    <a href="/tasks"> Tasks</a>
+    <a href="/settings">⚙ Settings</a>
+
+    <a href="/logout" class="logout">Logout</a>
+
+</div>
+
+<div class="main-content">
+
+    <h1>Welcome, {{ username }}</h1>
+    <p class="subtitle">AI Powered Productivity</p>
+
+    <div class="cards">
+
+        <div class="dashboard-card">
+            <h2>{{ notes_count }}</h2>
+            <p>Total Notes</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>{{ tasks_count }}</h2>
+            <p>Total Tasks</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>{{ completed_count }}</h2>
+            <p>Completed Tasks</p>
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <div class="dashboard-card ai-box">
+        <h2> AI Recommendation</h2>
+        <pre>{{ ai_recommendation }}</pre>
+    </div>
+
+    <br><br>
+
+    <div class="dashboard-card">
+    <h2> SNMS Assistant</h2>
+
+    <form action="/ai_chat" method="POST">
+        <input
+            type="text"
+            name="question"
+            placeholder="Ask SNMS AI..."
+            required
+        >
+
+        <button type="submit">
+            Ask AI
+        </button>
+    </form>
+
+    {% if ai_answer %}
+        <br>
+        <div class="ai-box">
+            <pre>{{ ai_answer }}</pre>
+        </div>
+    {% endif %}
+</div>
+
+    <br><br>
+
+    <div class="cards">
+
+        <div class="dashboard-card">
+            <h2> AI Workflow</h2>
+
+            <p>
+                Notes
+                <br><br>
+                ↓
+                <br><br>
+                AI Summary
+                <br><br>
+                ↓
+                <br><br>
+                Create Tasks
+                <br><br>
+                ↓
+                <br><br>
+                AI Breakdown
+                <br><br>
+                ↓
+                <br><br>
+                AI Weekly Plan
+            </p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2> Smart Notes Management System</h2>
+
+            <p>
+                Organize ideas, transform notes into tasks,
+                break large projects into smaller actions,
+                and generate intelligent weekly plans using AI.
+            </p>
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <div class="dashboard-card">
+        <h2> Productivity Overview</h2>
+        
+
+        <p>
+            Notes Created: {{ notes_count }}
+            <br><br>
+
+            Tasks Created: {{ tasks_count }}
+            <br><br>
+
+            Tasks Completed: {{ completed_count }}
+            <br><br>
+
+            Completion Rate:
+
+            {% if tasks_count > 0 %}
+                {{ ((completed_count / tasks_count) * 100)|round(1) }}%
+            {% else %}
+                0%
+            {% endif %}
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

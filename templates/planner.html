@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Planner</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+    <h2>Smart Notes</h2>
+
+    <a href="/dashboard"> Dashboard</a>
+    <a href="/notes"> Notes</a>
+    <a href="/tasks"> Tasks</a>
+    <a href="/planner"> Planner</a>
+
+    <a href="/logout" class="logout">
+        Logout
+    </a>
+
+</div>
+
+<div class="main-content">
+
+    <h1>Planner</h1>
+
+    <p class="subtitle">
+        AI-powered planning based on your current tasks.
+    </p>
+
+    <form action="/generate_plan" method="POST">
+
+        <button type="submit">
+            Generate AI Plan
+        </button>
+
+    </form>
+
+    <br>
+
+    {% if plan %}
+
+    <div class="dashboard-card">
+
+        <h2>AI Weekly Plan</h2>
+
+        <pre>{{ plan }}</pre>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

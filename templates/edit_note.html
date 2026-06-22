@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Note</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+    <h2>SNMS</h2>
+    <span>Smart Notes Management System</span>
+</div>
+
+    <a href="/dashboard"> Dashboard</a>
+    <a href="/notes"> Notes</a>
+    <a href="/tasks"> Tasks</a>
+    <a href="/settings"> Settings</a>
+
+    <a href="/logout" class="logout">Logout</a>
+</div>
+
+<div class="main-content">
+    <h1>Edit Note</h1>
+
+    <form method="POST" class="note-form">
+        <input type="text" name="title" value="{{ note.title }}" required>
+
+        <textarea name="content" required>{{ note.content }}</textarea>
+
+        <button type="submit">Save Changes</button>
+    </form>
+</div>
+
+</body>
+</html>
